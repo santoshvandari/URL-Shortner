@@ -12,4 +12,4 @@ const getOriginalUrl = async (short_code) => {
     return data ? data.originalUrl : null;
 }
 
-export { getOriginalUrl };
+export default getOriginalUrl;
