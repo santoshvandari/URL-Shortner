@@ -14,10 +14,10 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model ShortnedUrl {
+model ShortenedUrl {
   id          Int      @id @default(autoincrement())
   createdAt   DateTime @default(now())
   originalUrl String   @db.VarChar(255) @unique
-  shortUrl    String   @db.VarChar(255) @unique
+  shortCode    String   @db.VarChar(255) @unique
 }
 
