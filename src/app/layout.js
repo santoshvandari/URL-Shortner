@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "URL Shortner",
-  description: "A simple URL shortening service",
+  title: "URL Shortener",
+  description: "A simple and fast URL shortening service",
 };
 
 export default function RootLayout({ children }) {
