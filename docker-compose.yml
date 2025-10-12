@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: urlshortner_db
+    restart: always
+    env_file:
+      - stack.env
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    container_name: urlshortner_web
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - stack.env
+    depends_on:
+      - db

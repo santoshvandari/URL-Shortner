@@ -1,0 +1,28 @@
+# Dependencies & build artifacts
+node_modules
+.next
+out
+npm-debug.log
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+stack.env
+
+# Generated & infra files
+infra
+prisma/migrations
+src/generated
+
+# Documentation
+*.md
+
+# Git & editor files
+.git
+.gitignore
+.DS_Store
+.idea
+.vscode
+*.swp

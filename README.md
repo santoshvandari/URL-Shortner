@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# URL Shortener
+
+A simple and fast URL shortening service built with **Next.js**, **Prisma**, and **PostgreSQL**.
+
+---
+
+## Features
+
+* Shorten long URLs into compact, shareable links
+* Clean, responsive UI with dark mode support
+* Instant redirects for fast navigation
+* Smooth loading states for better UX
+* Graceful error handling for invalid or missing URLs
+
+---
+
+## Tech Stack
+
+* **Next.js** – React framework for frontend & API routes
+* **Prisma** – Type-safe ORM for database interaction
+* **PostgreSQL** – Relational database
+* **Tailwind CSS** – Utility-first styling
+* **UUID** – For generating unique short codes
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* Node.js **v18+**
+* PostgreSQL (if running locally)
+* Docker & Docker Compose (for containerized setup)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Installation (Local / Non-Docker)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Clone the repository**
 
-## Learn More
+   ```bash
+   git clone https://github.com/santoshvandari/URL-Shortner.git
+   cd URL-Shortner
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Set up your database**
 
-## Deploy on Vercel
+   * Copy `.env.example` to `.env` and update the `DATABASE_URL`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Run database migrations**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npx prisma migrate dev
+   ```
+
+5. **Start the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+Then open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+
+---
+
+### Installation (Using Docker)
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/santoshvandari/URL-Shortner.git
+   cd URL-Shortner
+   ```
+
+2. **Create stack.env**
+
+   ```bash
+   cp stack.env.example stack.env
+   # Edit DATABASE_URL and Other environment variables if needed
+   ```
+
+3. **Build and start containers**
+
+   ```bash
+   docker-compose up --build
+   ```
+
+4. **Access the app**
+   Open [http://localhost:3000](http://localhost:3000)
+
+---
+
+## Usage
+
+1. Enter a valid URL in the input field
+2. Click **“Shorten URL”**
+3. Copy the generated short link
+4. Share it — visiting the short URL will redirect to the original one
+
+---
+
+## Notes
+
+* Database schema can be modified in `/src/generated/prisma/schema.prisma`
+* Docker setup includes:
+  * `web` → Next.js app
+  * `db` → PostgreSQL database
+* Environment variables are configured in `stack.env`
