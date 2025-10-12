@@ -25,12 +25,15 @@ const generateShortCode = async (prefix = "", len = 1) => {
 const createShortenedCode = async (originalUrl) => {
     const shortCode = await generateShortCode();
 
-    await prisma.shortenedUrl.create({
+    const createdEntry = await prisma.shortenedUrl.create({
         data: {
             originalUrl,
             shortCode,
         },
     });
+    if (!createdEntry) {
+        throw new Error("Failed to create shortened URL entry");
+    }
     return shortCode;
 };
 
