@@ -9,6 +9,9 @@ RUN npm install --frozen-lockfile
 # Copy the rest of the source code
 COPY . .
 
+# Generate Prisma Client
+RUN npx prisma generate
+
 # Build the Next.js app
 RUN npm run build
 
@@ -26,5 +29,5 @@ COPY --from=builder /app/node_modules ./node_modules
 # Expose port 3000
 EXPOSE 3000
 
-# Start the app
-CMD ["npm", "start"]
+# Run Prisma migrations automatically then start Next.js
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]
